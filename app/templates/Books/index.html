@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Books</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .view-button {
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>All Books</h1>
+    <a href="{{ url_for('books.new_book') }}" class="view-button">New Book</a>
+    <a href="{{ url_for('books.search_books') }}" class="view-button">Search Books</a>
+    <a href="{{ url_for('books.average_books') }}" class="view-button">Average</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Genre</th>
+                <th>Year</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.genre }}</td>
+                <td>{{ book.publication_year }}</td>
+                <td><a href="{{ url_for('books.show_book', book_id=book.ID) }}" class="view-button">View</a></td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if books|length == 0 %}
+        <p>No books found.</p>
+    {% endif %}
+    <a href="{{ url_for('index') }}" class="view-button">Home</a>
+
+</body>
+</html>

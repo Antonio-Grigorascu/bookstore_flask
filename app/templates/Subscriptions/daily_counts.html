@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Subscription Counts</title>
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .view-button {
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Subscriptions per Day (This Year)</h1>
+    <a href="{{ url_for('subscriptions.view_subscriptions') }}" class="view-button">Back to list</a>
+    {% if results %}
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Subscription Count</th>
+            </tr>
+            {% for row in results %}
+                <tr>
+                    <td>{{ row.start_date }}</td>
+                    <td>{{ row.count }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No subscriptions found for this year.</p>
+    {% endif %}
+</body>
+</html>

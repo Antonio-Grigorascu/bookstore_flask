@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Subscription</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .actions a {
+            text-decoration: none;
+            color: white;
+            background-color: #4CAF50;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Edit Subscription</h1>
+    <form action="{{ url_for('subscriptions.edit_subscription', subscription_id=subscription.ID) }}" method="POST">
+        <label for="type">Type</label>
+        <input type="text" id="type" name="type" value="{{ subscription.type }}" required>
+
+        <label for="price">Price</label>
+        <input type="number" id="price" name="price" value="{{ subscription.price }}" required>
+
+        <label for="discount">Discount</label>
+        <input type="number" id="discount" name="discount" value="{{ subscription.discount }}" required>
+
+        <label for="start_date">Start Date</label>
+        <input type="date" id="start_date" name="start_date" value="{{ subscription.start_date }}" required>
+
+        <label for="end_date">End Date</label>
+        <input type="date" id="end_date" name="end_date" value="{{ subscription.end_date }}" required>
+
+        <button type="submit">Save Changes</button>
+    </form>
+</body>
+</html>

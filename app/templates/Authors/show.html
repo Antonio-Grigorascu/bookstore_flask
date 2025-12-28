@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .details {
+            margin-top: 20px;
+        }
+        .actions {
+            margin-top: 20px;
+        }
+        .actions a, .actions form button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .actions form button {
+            background-color: red;
+        }
+        .actions a:hover, .actions form button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Author Details</h1>
+    <div class="details">
+        <p><strong>Name:</strong> {{ author.name }}</p>
+        <p><strong>Nationality:</strong> {{ author.nationality }}</p>
+        <p><strong>Birth Year:</strong> {{ author.birth_year }}</p>
+        <p><strong>Death Year:</strong> {% if author.death_year is not none %}{{ author.death_year }}{% else %}N/A{% endif %}</p>
+    </div>
+    <div class="actions">
+        <a href="{{ url_for('authors.edit_author', author_id=author.ID) }}">Edit</a>
+
+        <a href="{{ url_for('authors.view_authors') }}">Back to List</a>
+
+        <form action="{{ url_for('authors.delete_author', author_id=author.ID) }}" method="POST" style="display: inline;">
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+</body>
+</html>

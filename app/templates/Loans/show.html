@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .details, .reader, .book, .author, .genre {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .details p, .reader p, .book p {
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 0;
+        }
+
+        .actions {
+            margin-top: 20px;
+        }
+
+        .actions a, .actions button {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 10px 15px;
+            text-decoration: none;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        .actions form {
+            display: inline;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Loan Details</h1>
+
+    <div class="details">
+        <h2>Loan Dates</h2>
+        <p><strong>Loan Date:</strong> {{ loan.loan_date }}</p>
+        <p><strong>Return Date:</strong> {{ loan.return_date or "Unspecified" }}</p>
+    </div>
+
+    <div class="reader">
+        <h2>Reader</h2>
+        <p><strong>ID:</strong> {{ loan.reader_id }}</p>
+        <p><strong>Name:</strong> {{ loan.first_name }} {{ loan.last_name }}</p>
+    </div>
+
+    <div class="book">
+        <h2>Book</h2>
+        <p><strong>ID:</strong> {{ loan.book_id }}</p>
+        <p><strong>Title:</strong> {{ loan.title }}</p>
+        <p><strong>ISBN:</strong> {{ loan.ISBN }}</p>
+    </div>
+
+    <div class="author">
+        <h2>Author</h2>
+        <p><strong>Name:</strong> {{ loan.author_name }}</p>
+        <p><strong>Nationality:</strong> {{ loan.nationality }}</p>
+        <p><strong>Birth Year:</strong> {{ loan.birth_year }}</p>
+        <p><strong>Death Year:</strong> {{ loan.death_year or "Still Alive" }}</p>
+    </div>
+
+    <div class="genre">
+        <h2>Genre</h2>
+        <p><strong>Genre:</strong> {{ loan.genre_name }}</p>
+    </div>
+
+    <div class="actions">
+        <a href="{{ url_for('loans.edit_loan', loan_id=loan.loan_id) }}">Update Loan Dates</a>
+        <a href="{{ url_for('loans.view_loans') }}">Back to list</a>
+
+        <form action="{{ url_for('loans.delete_loan', loan_id=loan.loan_id) }}" method="POST" style="display: inline;">
+            <button type="submit">Șterge</button>
+        </form>
+    </div>
+</body>
+</html>

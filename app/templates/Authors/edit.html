@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Author</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .actions a {
+            text-decoration: none;
+            color: white;
+            background-color: #4CAF50;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Edit Author</h1>
+    <form action="{{ url_for('authors.edit_author', author_id=author.ID) }}" method="POST">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" value="{{ author.name }}" required>
+
+        <label for="nationality">Nationality</label>
+        <input type="text" id="nationality" name="nationality" value="{{ author.nationality }}" required>
+
+        <label for="birth_year">Birth Year</label>
+        <input type="text" id="birth_year" name="birth_year" value="{{ author.birth_year }}" required>
+
+        <label for="death_year">Death Year</label>
+        <input type="text" id="death_year" name="death_year" {% if author.deathYear is not none %}value="{{ author.death_year }}"{% endif %}>
+
+        <button type="submit">Save Changes</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .details {
+            margin-top: 20px;
+        }
+        .actions {
+            margin-top: 20px;
+        }
+        .actions a, .actions form button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .actions form button {
+            background-color: red;
+        }
+        .actions a:hover, .actions form button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+    <body>
+        <h1>Book Details</h1>
+        <div class="details">
+            <p><strong>Title:</strong> {{ book.title }}</p>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            <p><strong>Genre:</strong> {{ book.genre }}</p>
+            <p><strong>Publication Year:</strong> {{ book.publication_year }}</p>
+            <p><strong>Pages:</strong> {{ book.pages }}</p>
+            <p><strong>ISBN:</strong> {{ book.ISBN }}</p>
+        </div>
+        <div class="actions">
+            <a href="{{ url_for('books.edit_book', book_id=book.ID) }}">Edit</a>
+            <a href="{{ url_for('books.view_books') }}">Back to List</a>
+            <form action="{{ url_for('books.delete_book', book_id=book.ID) }}" method="POST" style="display: inline;">
+            <button type="submit">
+                Delete
+            </button>
+        </form>
+        </div>
+    </body>
+</html>

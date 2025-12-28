@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        .button-container {
+            margin-top: 20px;
+        }
+        .button-container a {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .button-container a:hover {
+            background-color: #45a049;
+        }
+
+        img {
+            max-width: 50vw;
+            height: 50%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Library Management System</h1>
+    <img src="{{ url_for('static', filename='images/book_wall.jpg') }}" alt="Book Image">
+    <p>Manage your books and authors easily.</p>
+    <p>Click on the buttons below to navigate:</p>
+    <div class="button-container">
+        <a href="{{ url_for('books.view_books') }}">Books</a>
+        <a href="{{ url_for('authors.view_authors') }}">Authors</a>
+        <a href="{{ url_for('genres.view_genres') }}">Genres</a>
+        <a href="{{ url_for('subscriptions.view_subscriptions') }}">Subscriptions</a>
+        <a href="{{ url_for('readers.view_readers') }}">Readers</a>
+        <a href="{{ url_for('loans.view_loans') }}">Loans</a>
+    </div>
+</body>
+</html>

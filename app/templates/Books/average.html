@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Average</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
+        }
+
+        li:hover {
+            background-color: #f1f1f1;
+        }
+
+        p {
+            color: #666;
+            font-style: italic;
+        }
+
+        .view-button {
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Get average number of pages per gener, for books newer than a certain year</h1>
+    <a href="{{ url_for('books.view_books') }}" class="view-button">Back to List</a>
+    <form method="get" action="{{ url_for('books.average_books') }}">
+        <input type="text" name="q" value="{{ search_year or '' }}" placeholder="Enter publication year..." required>
+        <button type="submit">Send</button>
+    </form>
+
+    {% if result %}
+        <h2>Results:</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Genre Name</th>
+                <th>Average Pages</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in result %}
+            <tr>
+
+                <td>{{ r.genre_name }}</td>
+                <td>{{ r.average_pages }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% elif search_year %}
+        <p>No books found published after "{{ search_year }}".</p>
+    {% endif %}
+</body>
+</html>

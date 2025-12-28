@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Loans</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .view-button {
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            display: inline-block;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>All Loans</h1>
+    <a href="{{ url_for('loans.new_loan') }}" class="view-button">New Loan</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Loan Date</th>
+                <th>Return Date</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in loans %}
+            <tr>
+                <td>{{ loan.loan_date }}</td>
+                <td>{{ loan.return_date if loan.return_date else "The loan is not returned yet" }}</td>
+                <td>
+                    <a href="{{ url_for('loans.show_loan', loan_id=loan.ID) }}" class="view-button">View</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('index') }}" class="view-button">Home</a>
+</body>
+</html>
